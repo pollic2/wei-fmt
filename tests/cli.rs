@@ -33,6 +33,14 @@ fn reports_invalid_input() {
 }
 
 #[test]
+fn reports_negative_input() {
+    let output = run(&["-5"]);
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("wei value cannot be negative"));
+}
+
+#[test]
 fn missing_argument_shows_usage() {
     let output = run(&[]);
     assert_eq!(output.status.code(), Some(2));
